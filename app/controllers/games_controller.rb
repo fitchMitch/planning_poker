@@ -44,6 +44,9 @@ class GamesController < ApplicationController
     redirect_to game_type_path(@game_type.slug)
   rescue ActiveRecord::RecordInvalid
     render :new, status: :unprocessable_entity
+  rescue ActiveRecord::RecordNotUnique
+    @game.errors.add(:base, "Ce nom est déjà pris, ou vous participez déjà à une partie")
+    render :new, status: :unprocessable_entity
   end
 
   def show
@@ -51,8 +54,12 @@ class GamesController < ApplicationController
     @current_participant = @game.participants.active.find_by(user: current_user)
     return redirect_to(game_type_games_path(@game.game_type.slug)) unless @current_participant
 
-    @participants = @game.participants.active
-    @pending_join_requests = @game.join_requests.where(status: "pending")
+    @participants = @game.participants
+                         .active
+                         .order(:id)
+    @pending_join_requests = @game.join_requests
+                                  .where(status: "pending")
+                                  .order(:id)
   end
 
   def leave
