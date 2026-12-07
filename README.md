@@ -25,3 +25,15 @@ Data from the former SQLite development database is not copied.
 bundle exec rspec
 bundle exec bin/cucumber
 ```
+
+## Production
+
+Production is deployed with [Kamal](https://kamal-deploy.org). PostgreSQL runs as the `db` accessory; the cache, queue, cable and errors databases are SQLite files in the `storage` volume.
+
+Before a first deployment:
+
+1. Replace the placeholder servers in `config/deploy.yml`.
+2. Export `POSTGRES_PASSWORD` on the deploying machine.
+3. Run `bin/kamal setup`.
+
+**Database backups are not set up.** Set them up before real users rely on production.
