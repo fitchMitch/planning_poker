@@ -14,5 +14,26 @@ services:
       timeout: 5s
       retries: 10
 
+  # Development server in a container: docker compose --profile app up
+  web:
+    image: ruby:3.4.13
+    profiles: [ app ]
+    # Same uid as the developer, so that files written in the project stay theirs.
+    user: "1000:1000"
+    working_dir: /rails
+    command: bash -c "bundle install && bin/rails db:prepare && exec bin/rails server -b 0.0.0.0 -P /tmp/server.pid"
+    environment:
+      HOME: /tmp
+      BUNDLE_PATH: /rails/tmp/bundle
+      DB_HOST: db
+      DB_PORT: 5432
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - .:/rails
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   postgres_data:

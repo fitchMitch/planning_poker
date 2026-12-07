@@ -15,7 +15,7 @@ Store the product data (accounts, game types, Games, Participants, JoinRequests,
 ## Non-goals
 
 - Moving the Solid Cache, Queue, Cable and Errors databases to PostgreSQL.
-- Running the Rails application in Compose. It runs directly on the host.
+- Running the Rails application in Compose by default. It runs directly on the host; an optional `web` service (profile `app`, added after the first release of this spec) runs the development server in a container.
 - Using Compose in production.
 - Performing a real deployment: `config/deploy.yml` still holds placeholder servers.
 - Migrating existing SQLite data (builder's assumption: there is no production data, since nothing is deployable yet).

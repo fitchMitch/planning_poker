@@ -13,6 +13,14 @@ bin/rails db:prepare
 bin/dev
 ```
 
+To run the server in a container instead of `bin/dev` (only Docker is needed):
+
+```bash
+docker compose --profile app up
+```
+
+Stop it with `Ctrl+C`, then `docker compose --profile app down`. The first start installs the gems in `tmp/bundle` and takes longer.
+
 PostgreSQL 18 runs in Compose on `127.0.0.1:5433` (user and password `postgres`), so that it does not clash with a PostgreSQL installed on port 5432. Override with `DB_HOST`, `DB_PORT`, `DB_USER` and `DB_PASSWORD`.
 
 `docker compose down` keeps the data; `docker compose down -v` erases it.
