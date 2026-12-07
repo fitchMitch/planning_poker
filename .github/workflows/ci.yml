@@ -97,6 +97,11 @@ jobs:
         with:
           bundler-cache: true
 
+      - name: Prepare database
+        env:
+          RAILS_ENV: test
+        run: bin/rails db:test:prepare
+
       - name: Run RSpec
         env:
           RAILS_ENV: test
