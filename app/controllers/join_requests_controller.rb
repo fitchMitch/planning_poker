@@ -23,7 +23,7 @@ class JoinRequestsController < ApplicationController
       @join_request.update!(status: "accepted")
     end
     redirect_to game_path(@join_request.game)
-  rescue ActiveRecord::RecordInvalid
+  rescue ActiveRecord::RecordInvalid, ActiveRecord::RecordNotUnique
     @join_request.update!(status: "rejected")
     redirect_to game_path(@join_request.game)
   end

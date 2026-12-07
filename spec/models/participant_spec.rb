@@ -98,4 +98,12 @@ RSpec.describe Participant, type: :model do
       expect(chosen_successor.reload.creator).to eq(true)
     end
   end
+
+  it "lets the database refuse a second active Participant for one User" do
+    participant = create(:participant)
+    duplicate = build(:participant, user: participant.user)
+
+    expect { duplicate.save!(validate: false) }
+      .to raise_error(ActiveRecord::RecordNotUnique)
+  end
 end

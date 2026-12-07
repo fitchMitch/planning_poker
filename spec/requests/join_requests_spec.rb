@@ -135,4 +135,16 @@ RSpec.describe "JoinRequests", type: :request do
       expect(JoinRequest.barred?(game: game, user: user)).to eq(true)
     end
   end
+
+  it "rejects the request when the database refuses a second active Participant" do
+    creator = create(:participant, creator: true)
+    join_request = create(:join_request, game: creator.game)
+    sign_in creator.user
+    allow(Participant).to receive(:create!).and_raise(ActiveRecord::RecordNotUnique)
+
+    patch accept_join_request_path(join_request)
+
+    expect(response).to redirect_to(game_path(creator.game))
+    expect(join_request.reload.status).to eq("rejected")
+  end
 end

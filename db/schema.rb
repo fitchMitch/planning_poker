@@ -11,6 +11,9 @@
 # It's strongly recommended that you check this file into your version control system.
 
 ActiveRecord::Schema[8.1].define(version: 2026_10_25_000003) do
+  # These are extensions that must be enabled in order to support this database
+  enable_extension "pg_catalog.plpgsql"
+
   create_table "game_types", force: :cascade do |t|
     t.string "name", null: false
     t.string "slug", null: false
@@ -22,7 +25,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_25_000003) do
   end
 
   create_table "games", force: :cascade do |t|
-    t.integer "game_type_id", null: false
+    t.bigint "game_type_id", null: false
     t.string "name", null: false
     t.text "description"
     t.string "state", default: "lobby", null: false
@@ -33,8 +36,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_25_000003) do
   end
 
   create_table "join_requests", force: :cascade do |t|
-    t.integer "game_id", null: false
-    t.integer "user_id", null: false
+    t.bigint "game_id", null: false
+    t.bigint "user_id", null: false
     t.string "status", default: "pending", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -43,11 +46,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_25_000003) do
   end
 
   create_table "letter_thief_email_messages", force: :cascade do |t|
-    t.text "to"
-    t.text "from"
-    t.text "sender"
-    t.text "cc"
-    t.text "bcc"
+    t.string "to", array: true
+    t.string "from", array: true
+    t.string "sender", array: true
+    t.string "cc", array: true
+    t.string "bcc", array: true
     t.string "subject"
     t.text "body_text"
     t.text "body_html"
@@ -60,15 +63,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_25_000003) do
   end
 
   create_table "participants", force: :cascade do |t|
-    t.integer "game_id", null: false
-    t.integer "user_id", null: false
+    t.bigint "game_id", null: false
+    t.bigint "user_id", null: false
     t.boolean "creator", default: false, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.datetime "left_at"
     t.index ["game_id"], name: "index_participants_on_game_id"
     t.index ["user_id"], name: "index_participants_on_user_id"
-    t.index ["user_id"], name: "index_participants_on_user_id_active", unique: true, where: "left_at IS NULL"
+    t.index ["user_id"], name: "index_participants_on_user_id_active", unique: true, where: "(left_at IS NULL)"
   end
 
   create_table "users", force: :cascade do |t|

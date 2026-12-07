@@ -235,4 +235,24 @@ RSpec.describe "Games", type: :request do
       expect(response.body).not_to include("Quittée")
     end
   end
+
+  it "shows the form again when the database refuses the new Game" do
+    allow(Participant).to receive(:create!).and_raise(ActiveRecord::RecordNotUnique)
+
+    expect { post game_type_games_path(game_type.slug), params: { game: { name: "Sprint" } } }
+      .not_to change(Game, :count)
+    expect(response).to have_http_status(:unprocessable_entity)
+  end
+
+  it "keeps Participants in arrival order after a heartbeat" do
+    viewer = create(:participant, user: user, creator: true)
+    first = create(:participant, game: viewer.game)
+    second = create(:participant, game: viewer.game)
+    first.touch
+
+    get game_path(viewer.game)
+
+    expect(response.body.index(first.user.email))
+      .to be < response.body.index(second.user.email)
+  end
 end
