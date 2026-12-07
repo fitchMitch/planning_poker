@@ -9,17 +9,17 @@ command as `rtk bypass <cmd>` only when its result is unusable: empty when
 output was clearly expected, contradicting its exit code, or garbled.
 <!-- /rtk-instructions -->
 
-Après chaque apport d'une nouvelle fonctionnalité, ajouter les tests cucumber correspondant aux ajouts et faire en sorte que les tests passent. Poser des questions fonctionnelles si nécessaire.
+Après chaque apport d'une nouvelle fonctionnalité, ajouter les tests cucumber ou rspec correspondant aux ajouts et faire en sorte que les tests passent. Poser des questions fonctionnelles si nécessaire.
 
 ## Style
 Prefer column coding instead of long lines
 
 ### Example
-Do not:
+Ne pas écrire:
 ```ruby
 @my_games = Game.joins(:participants).where(participants: { user: current_user }).distinct.order(created_at: :desc)
 ```
-Do instead:
+mais plutôt :
 ```ruby
 @my_games = Game.joins(:participants)
                 .where(participants: { user: current_user })
